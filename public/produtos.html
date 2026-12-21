@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira os produtos da El Shadday Construções.">
+    <title>Produtos | El Shadday Construções</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">
+                <span>EL SHADDAY</span>
+                <small>CONSTRUÇÕES</small>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="navbar" id="navbar">
+                <a href="/">Início</a>
+                <a href="/pages/produtos.html" class="active">Produtos</a>
+                <a href="/pages/ofertas.html">Ofertas</a>
+                <a href="/pages/sobre.html">Sobre nós</a>
+                <a href="/pages/loja.html">Nossa loja</a>
+            </nav>
+
+            <a href="/pages/carrinho.html" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="catalog-hero">
+            <div class="container">
+                <span>EL SHADDAY CONSTRUÇÕES</span>
+                <h1>Nosso catálogo</h1>
+                <p>Encontre os materiais certos para sua construção ou reforma.</p>
+            </div>
+        </section>
+
+        <section class="catalog-section section">
+            <div class="container">
+
+                <div class="catalog-top">
+                    <div>
+                        <span class="catalog-label">NOSSOS PRODUTOS</span>
+                        <h2>Explore nosso catálogo</h2>
+                    </div>
+
+                    <div class="catalog-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="searchProduct" placeholder="Buscar produto...">
+                    </div>
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="todos">
+                        Todos
+                    </button>
+
+                    <button class="filter-btn" data-category="banheiro">
+                        <i class="fa-solid fa-bath"></i> Banheiro
+                    </button>
+
+                    <button class="filter-btn" data-category="cozinha">
+                        <i class="fa-solid fa-kitchen-set"></i> Cozinha
+                    </button>
+
+                    <button class="filter-btn" data-category="iluminacao">
+                        <i class="fa-solid fa-lightbulb"></i> Iluminação
+                    </button>
+
+                    <button class="filter-btn" data-category="pintura">
+                        <i class="fa-solid fa-paint-roller"></i> Pintura
+                    </button>
+
+                    <button class="filter-btn" data-category="eletrica">
+                        <i class="fa-solid fa-plug"></i> Elétrica
+                    </button>
+
+                    <button class="filter-btn" data-category="ferramentas">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas
+                    </button>
+                </div>
+
+                <div class="products-info">
+                    <p id="productsCount">Carregando produtos...</p>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Os produtos serão carregados pelo JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h2>EL SHADDAY</h2>
+                <span>CONSTRUÇÕES</span>
+                <p>Tudo para construir seus sonhos.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <a href="/">Início</a>
+                <a href="/pages/produtos.html">Produtos</a>
+                <a href="/pages/ofertas.html">Ofertas</a>
+                <a href="/pages/sobre.html">Sobre nós</a>
+                <a href="/pages/loja.html">Nossa loja</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Atendimento</h3>
+                <a href="/pages/carrinho.html">Meu carrinho</a>
+                <a href="/admin/login.html">Área administrativa</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> El Shadday Construções. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="/js/produtos.js"></script>
+
+</body>
+</html>

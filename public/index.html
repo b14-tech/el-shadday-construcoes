@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="El Shadday Construções - Materiais de construção para transformar seus projetos.">
+
+    <title>El Shadday Construções</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#inicio" class="logo">
+                <span>EL SHADDAY</span>
+                <small>CONSTRUÇÕES</small>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="navbar" id="navbar">
+                <a href="#inicio" class="active">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#ofertas">Ofertas</a>
+                <a href="#sobre">Sobre nós</a>
+                <a href="#loja">Nossa loja</a>
+            </nav>
+
+            <a href="#carrinho" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="hero-tag">EL SHADDAY CONSTRUÇÕES</span>
+
+                    <h1>
+                        Tudo para construir
+                        <span>seus sonhos.</span>
+                    </h1>
+
+                    <p>
+                        Encontre materiais de construção, ferramentas
+                        e tudo o que você precisa para tirar seu projeto do papel.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#produtos" class="btn btn-primary">
+                            Explorar produtos
+                        </a>
+
+                        <a href="#sobre" class="btn btn-secondary">
+                            Conheça nossa loja
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-decoration"></div>
+
+                    <div class="hero-image">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="categories section">
+            <div class="container">
+
+                <div class="section-title">
+                    <span>CATEGORIAS</span>
+                    <h2>Encontre o que você precisa</h2>
+                </div>
+
+                <div class="category-grid">
+
+                    <a href="#produtos" data-category="banheiro" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-bath"></i>
+                        </div>
+                        <h3>Banheiro</h3>
+                    </a>
+
+                    <a href="#produtos" data-category="cozinha" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                        </div>
+                        <h3>Cozinha</h3>
+                    </a>
+
+                    <a href="#produtos" data-category="iluminacao" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3>Iluminação</h3>
+                    </a>
+
+                    <a href="#produtos" data-category="pintura" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-paint-roller"></i>
+                        </div>
+                        <h3>Pintura</h3>
+                    </a>
+
+                    <a href="#produtos" data-category="eletrica" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                        <h3>Elétrica</h3>
+                    </a>
+
+                    <a href="#produtos" data-category="ferramentas" class="category-card">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3>Ferramentas</h3>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section section" id="produtos">
+            <div class="container">
+
+                <div class="section-title">
+                    <span>CATÁLOGO</span>
+                    <h2>Nossos produtos</h2>
+                    <p>Confira nossas opções para construção e reforma.</p>
+                </div>
+
+                <div class="catalog-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchProduct" placeholder="Buscar produto...">
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="todos">Todos</button>
+                    <button class="filter-btn" data-category="banheiro">Banheiro</button>
+                    <button class="filter-btn" data-category="cozinha">Cozinha</button>
+                    <button class="filter-btn" data-category="iluminacao">Iluminação</button>
+                    <button class="filter-btn" data-category="pintura">Pintura</button>
+                    <button class="filter-btn" data-category="eletrica">Elétrica</button>
+                    <button class="filter-btn" data-category="ferramentas">Ferramentas</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <p id="productsCount"></p>
+
+            </div>
+        </section>
+
+<!-- Assistente El Shadday -->
+<section class="repair-assistant" id="assistente">
+    <div class="section-title">
+        <span>EL SHADDAY</span>
+        <h2>Assistente El Shadday</h2>
+        <p>Precisa de ajuda com algum reparo? Nosso assistente pode orientar você.</p>
+    </div>
+
+    <div class="assistant-container">
+        <div class="assistant-header">
+            <div class="assistant-avatar">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <div class="assistant-info">
+                <h3>Assistente El Shadday</h3>
+                <span><i class="fa-solid fa-circle"></i> Assistente virtual</span>
+            </div>
+        </div>
+
+        <div class="assistant-content">
+            <div class="assistant-message">
+                <div class="assistant-message-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="assistant-message-text">
+                    <p>Olá! Como posso ajudar com seu reparo hoje?</p>
+                    <span>Você pode descrever um problema ou tirar dúvidas sobre materiais.</span>
+                </div>
+            </div>
+
+            <div class="assistant-suggestions">
+                <button type="button">Vazamento</button>
+                <button type="button">Pintura</button>
+                <button type="button">Elétrica</button>
+                <button type="button">Reformas</button>
+            </div>
+        </div>
+
+        <form class="assistant-input-area" id="assistantForm">
+            <input
+                type="text"
+                id="assistantInput"
+                placeholder="Descreva seu problema..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" aria-label="Enviar mensagem">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="calculator-section" id="calculadora">
+    <div class="section-title">
+        <span>EL SHADDAY</span>
+        <h2>Calculadora de Materiais</h2>
+        <p>Calcule a quantidade de pisos necessária para sua obra.</p>
+    </div>
+
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <div class="calculator-icon">
+                <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div>
+                <h3>Calculadora de Pisos</h3>
+                <p>Preencha as medidas do ambiente.</p>
+            </div>
+        </div>
+
+        <form id="floorCalculator">
+            <div class="calculator-fields">
+                <div class="calculator-field">
+                    <label for="floorWidth">Largura do ambiente (m)</label>
+                    <input type="number" id="floorWidth" min="0.01" step="0.01" placeholder="Ex.: 4" required>
+                </div>
+
+                <div class="calculator-field">
+                    <label for="floorLength">Comprimento do ambiente (m)</label>
+                    <input type="number" id="floorLength" min="0.01" step="0.01" placeholder="Ex.: 3" required>
+                </div>
+
+                <div class="calculator-field">
+                    <label for="floorBox">Rendimento por caixa (m²)</label>
+                    <input type="number" id="floorBox" min="0.01" step="0.01" placeholder="Ex.: 2" required>
+                </div>
+
+                <div class="calculator-field">
+                    <label for="floorWaste">Margem para recortes (%)</label>
+                    <input type="number" id="floorWaste" min="0" max="100" step="1" value="10" required>
+                </div>
+            </div>
+
+            <button type="submit" class="calculator-button">
+                <i class="fa-solid fa-calculator"></i>
+                Calcular materiais
+            </button>
+        </form>
+
+        <div class="calculator-result" id="floorResult" hidden>
+            <h3>Resultado do cálculo</h3>
+
+            <div class="result-item">
+                <span>Área do ambiente</span>
+                <strong id="floorArea">0 m²</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Área com margem</span>
+                <strong id="floorAreaTotal">0 m²</strong>
+            </div>
+
+            <div class="result-highlight">
+                <span>Quantidade estimada de caixas</span>
+                <strong id="floorBoxes">0</strong>
+            </div>
+
+            <p>Confira o rendimento informado na embalagem e as recomendações do fabricante antes da compra.</p>
+        </div>
+    </div>
+</section>
+
+
+        <section class="highlight section" id="ofertas">
+            <div class="container highlight-content">
+
+                <div>
+                    <span class="highlight-tag">SEU PROJETO COMEÇA AQUI</span>
+                    <h2>Construa com qualidade e confiança.</h2>
+                    <p>
+                        Conheça nosso catálogo e encontre os materiais
+                        necessários para sua próxima construção ou reforma.
+                    </p>
+
+                    <a href="#produtos" class="btn btn-primary">
+                        Ver produtos
+                    </a>
+                </div>
+
+                <div class="highlight-visual">
+                    <i class="fa-solid fa-cubes-stacked"></i>
+                </div>
+
+            </div>
+        </section>
+
+        
+        
+<section class="about-section section" id="sobre">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="img/sobre-loja.jpg" alt="Materiais de construção">
+                <div class="about-image-label">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Construindo seus projetos</span>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <span class="section-tag">EL SHADDAY CONSTRUÇÕES</span>
+                <h2>Mais que materiais, soluções para construir.</h2>
+
+                <p>
+                    A El Shadday Construções é um espaço dedicado a quem
+                    deseja construir, reformar ou transformar ambientes.
+                    Reunimos produtos e soluções para acompanhar diferentes
+                    etapas da sua obra.
+                </p>
+
+                <p>
+                    Nosso objetivo é facilitar sua experiência na busca
+                    pelos materiais necessários, oferecendo praticidade
+                    e um atendimento voltado às suas necessidades.
+                </p>
+
+                <div class="about-features">
+                    <div>
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Variedade de produtos</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Soluções para sua obra</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Atendimento próximo</span>
+                    </div>
+                </div>
+
+                <a href="#produtos" class="about-button">
+                    Conheça nossos produtos
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="store-section section" id="loja">
+    <div class="container">
+        <div class="store-heading">
+            <span class="section-tag">VENHA NOS CONHECER</span>
+            <h2>Um espaço para encontrar o que sua obra precisa.</h2>
+            <p>
+                Explore nossas opções de materiais de construção
+                e encontre soluções para seus projetos.
+            </p>
+        </div>
+
+        <div class="store-gallery">
+            
+<div class="store-main-image">
+    <img src="img/nossa-loja.jpg" alt="Interior da loja El Shadday">
+</div>
+
+<div class="store-info">
+
+<div class="store-hours">
+    <div class="store-hours-title">
+        <i class="fa-regular fa-clock"></i>
+        <strong>Horário de funcionamento</strong>
+    </div>
+
+    <div class="store-hours-row">
+        <span>Segunda a sexta</span>
+        <strong>07:00 às 17:30</strong>
+    </div>
+
+    <div class="store-hours-row">
+        <span>Sábado</span>
+        <strong>07:00 às 16:00</strong>
+    </div>
+
+    <div class="store-hours-row closed">
+        <span>Domingo</span>
+        <strong>Fechado</strong>
+    </div>
+</div>
+
+    <div class="store-info-icon">
+        <i class="fa-solid fa-location-dot"></i>
+    </div>
+
+    <span class="section-tag">NOSSA LOCALIZAÇÃO</span>
+
+    <h3>Visite nossa loja!</h3>
+
+    <p>
+        Estamos localizados na Avenida Capitão Nogueira,
+        no Centro de Pindoretama, Ceará.
+    </p>
+
+    <div class="store-address">
+        <i class="fa-solid fa-map-pin"></i>
+        <span>
+            Av. Cap. Nogueira, 1728<br>
+            Centro — Pindoretama, CE<br>
+            CEP: 62860-000
+        </span>
+    </div>
+
+    <a
+        href="https://www.google.com/maps/search/?api=1&query=Av.+Cap.+Nogueira%2C+1728%2C+Pindoretama%2C+CE"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="store-button"
+    >
+        <i class="fa-solid fa-map-location-dot"></i>
+        Como chegar
+    </a>
+</div>
+
+    </div>
+</section>
+
+        
+<section class="cart-section section" id="carrinho">
+    <div class="container">
+        <div class="section-title">
+            <span>SEUS PRODUTOS</span>
+            <h2>Meu carrinho</h2>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-checkout" id="cartCheckout" hidden>
+            <div class="cart-total">
+                <span>Total estimado:</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+
+            <button type="button" id="checkoutButton">
+                <i class="fa-brands fa-whatsapp"></i>
+                Finalizar pelo WhatsApp
+            </button>
+            <div class="seller-selection" id="sellerSelection" hidden>
+    <h3>Escolha seu vendedor</h3>
+    <p>Selecione com quem deseja realizar seu atendimento.</p>
+
+    <div class="seller-list">
+        <div class="seller-card">
+            <img src="img/vendedores/vendedor1.jpg.jpg" alt="Vendedor 1">
+            <h4>Vendedor 1</h4>
+            <button type="button" class="seller-button" data-seller="1">
+                Escolher vendedor
+            </button>
+        </div>
+
+        <div class="seller-card">
+            <img src="img/vendedores/vendedor2.jpg.jpg" alt="Vendedor 2">
+            <h4>Vendedor 2</h4>
+            <button type="button" class="seller-button" data-seller="2">
+                Escolher vendedor
+            </button>
+        </div>
+
+        <div class="seller-card">
+            <img src="img/vendedores/vendedor3.jpg.jpg" alt="Vendedor 3">
+            <h4>Vendedor 3</h4>
+            <button type="button" class="seller-button" data-seller="3">
+                Escolher vendedor
+            </button>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h2>EL SHADDAY</h2>
+                <span>CONSTRUÇÕES</span>
+                <p>Tudo para construir seus sonhos.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navegação</h3>
+                <a href="#inicio">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#ofertas">Ofertas</a>
+                <a href="#sobre">Sobre nós</a>
+                <a href="#loja">Nossa loja</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Atendimento</h3>
+                <a href="#carrinho">Meu carrinho</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="currentYear"></span>
+                El Shadday Construções. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
