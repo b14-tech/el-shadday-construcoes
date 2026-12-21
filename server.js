@@ -4,7 +4,7 @@ const path = require("path");
 require("dotenv").config();
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
@@ -36,14 +36,12 @@ app.post("/api/assistente", async (req, res) => {
                         role: "system",
                         content: `
 Você é o Assistente de Reparos da El Shadday Construções.
-Ajude clientes com dúvidas sobre construção, reformas e materiais.
+Ajude com dúvidas sobre construção, reformas e materiais.
 Seja educado, claro e objetivo.
 Não invente preços, produtos ou informações técnicas.
 Não ensine procedimentos perigosos.
 Em situações elétricas, estruturais ou de risco,
 recomende um profissional qualificado.
-Para cálculos, apresente as informações necessárias
-e não invente medidas ou características dos materiais.
 `
                     },
                     {
@@ -68,11 +66,11 @@ e não invente medidas ou características dos materiais.
         console.error("Erro no assistente:", erro);
 
         res.status(500).json({
-            resposta: "Não foi possível responder agora. Tente novamente."
+            resposta: "O assistente está disponível apenas no ambiente local de demonstração."
         });
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`El Shadday iniciado em http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`El Shadday iniciado na porta ${PORT}`);
 });
