@@ -4,7 +4,7 @@ Projeto de desenvolvimento web criado para fins de estudo, testes e composição
 
 O El Shadday Construções é um site demonstrativo de uma loja de materiais de construção, desenvolvido para praticar conceitos de desenvolvimento Front-end e Back-end.
 
-🌐 **Acesse o projeto:** [Visualizar site]https://el-shadday-construcoes.onrender.com
+🌐 **Acesse o projeto:** [Visualizar site](https://el-shadday-construcoes.vercel.app/)
 
 ## ✨ Funcionalidades
 
@@ -13,7 +13,7 @@ O El Shadday Construções é um site demonstrativo de uma loja de materiais de 
 - Carrinho de compras com controle de quantidades.
 - Finalização de orçamento pelo WhatsApp.
 - Seleção de vendedores.
-- Assistente de construção com inteligência artificial no ambiente local.
+- Assistente de Reparos com inteligência artificial Gemini.
 - Calculadora de materiais.
 - Layout responsivo.
 - Seções institucionais da loja.
@@ -25,8 +25,9 @@ O El Shadday Construções é um site demonstrativo de uma loja de materiais de 
 - JavaScript
 - Node.js
 - Express
-- Ollama
+- Google Gemini API
 - Git e GitHub
+- Vercel
 
 ## 📁 Estrutura do projeto
 
@@ -43,18 +44,36 @@ SITE LOJA ELSHADDAY NOVO/
 ├── server.js
 ├── package.json
 ├── package-lock.json
+├── .env
 └── .gitignore
 ```
 
 ## 🤖 Inteligência Artificial
 
-O projeto possui um assistente desenvolvido com integração ao Ollama e ao modelo Llama 3.2 3B.
+O projeto possui um Assistente de Reparos integrado à API do Google Gemini.
 
-A integração funciona no ambiente local. A versão hospedada ainda não possui essa funcionalidade configurada.
+O assistente foi desenvolvido para auxiliar os usuários com dúvidas relacionadas a:
+
+- Construção e reformas.
+- Pintura e preparação de paredes.
+- Hidráulica e vazamentos.
+- Elétrica e iluminação.
+- Ferramentas e materiais.
+- Manutenção residencial.
+
+A integração utiliza Node.js e Express para realizar as solicitações à API, mantendo a chave de acesso protegida por variável de ambiente.
+
+O assistente está disponível tanto no ambiente local quanto na versão hospedada na Vercel.
+
+## 🚀 Hospedagem
+
+O projeto está publicado gratuitamente na plataforma Vercel.
+
+**Site:** https://el-shadday-construcoes.vercel.app/
 
 ## 🎯 Objetivo do projeto
 
-Praticar desenvolvimento web, integração entre Front-end e Back-end, manipulação de dados, organização de código, versionamento com Git e publicação de aplicações.
+Praticar desenvolvimento web, integração entre Front-end e Back-end, consumo de APIs, inteligência artificial, manipulação de dados, organização de código, versionamento com Git e publicação de aplicações.
 
 ## 👩‍💻 Desenvolvimento
 
@@ -66,14 +85,18 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 
 ## 📸 Prévia do projeto
 
-## 📸 Prévia do projeto
-
 ![Imagem 1](screenshots/imagem1.png)
+
 ![Imagem 2](screenshots/imagem2.png)
+
 ![Imagem 3](screenshots/imagem3.png)
+
 ![Imagem 4](screenshots/imagem4.png)
+
 ![Imagem 5](screenshots/imagem5.png)
+
 ![Imagem 6](screenshots/imagem6.png)
+
 ![Imagem 7](screenshots/imagem7.png)
 
 ⭐ Desenvolvido como parte da minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas.
