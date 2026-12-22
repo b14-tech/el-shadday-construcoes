@@ -584,12 +584,13 @@ atualizarCarrinho();
 // ========================================
 
 
+
 const assistantForm = document.getElementById("assistantForm");
 const assistantInput = document.getElementById("assistantInput");
 const assistantContent = document.querySelector(".assistant-content");
 const assistantSuggestions = document.querySelector(".assistant-suggestions");
 
-// Adicionar mensagem na conversa
+// Adicionar mensagem à conversa
 function adicionarMensagem(texto, tipo) {
     const mensagem = document.createElement("div");
 
@@ -633,22 +634,24 @@ async function enviarMensagem(texto) {
         const dados = await resposta.json();
 
         if (!resposta.ok) {
-            throw new Error(dados.resposta || "Erro ao consultar o assistente.");
+            throw new Error(
+                dados.resposta || "Erro ao consultar o assistente."
+            );
         }
 
         carregando.querySelector("p").textContent = dados.resposta;
 
     } catch (erro) {
-        console.error("Erro:", erro);
+        console.error("Erro no Assistente de Reparos:", erro);
 
         carregando.querySelector("p").textContent =
-            "Não consegui responder agora. Verifique se o servidor e o Ollama estão funcionando.";
+            "Não consegui responder agora. Tente novamente em alguns instantes.";
     }
 
     assistantContent.scrollTop = assistantContent.scrollHeight;
 }
 
-// Formulário de mensagens
+// Configurar formulário
 if (assistantForm && assistantInput && assistantContent) {
     assistantForm.addEventListener("submit", event => {
         event.preventDefault();
@@ -661,7 +664,7 @@ if (assistantForm && assistantInput && assistantContent) {
     });
 }
 
-// Botões de sugestões
+// Configurar sugestões
 if (assistantSuggestions) {
     assistantSuggestions.querySelectorAll("button").forEach(botao => {
         botao.addEventListener("click", () => {
@@ -670,28 +673,6 @@ if (assistantSuggestions) {
     });
 }
 
-
-// Formulário de conversa
-
-if (assistantForm && assistantInput && assistantContent) {
-    assistantForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        enviarMensagem(assistantInput.value);
-
-        assistantInput.value = "";
-    });
-}
-
-// Botões de sugestões
-
-if (assistantSuggestions) {
-    assistantSuggestions.querySelectorAll("button").forEach(botao => {
-        botao.addEventListener("click", () => {
-            enviarMensagem(botao.textContent);
-        });
-    });
-}
 
 // CALCULADORA DE PISOS
 

@@ -1007,6 +1007,7 @@ input {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    margin-bottom: 18px;
 }
 
 .assistant-message-icon {
@@ -1028,11 +1029,19 @@ input {
     max-width: 85%;
 }
 
-.assistant-message-text p {
-    color: var(--azul);
+.assistant-message > p {
+    background: var(--cinza);
+    color: var(--texto);
+    padding: 16px 18px;
+    border-radius: 0 14px 14px 14px;
+    max-width: 85%;
     font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
+    line-height: 1.7;
+    font-weight: 400;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    box-shadow: 0 3px 12px rgba(11, 31, 58, 0.05);
 }
 
 .assistant-message-text span {
@@ -1133,17 +1142,20 @@ input {
 .user-message {
     display: flex;
     justify-content: flex-end;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 .user-message p {
-    max-width: 85%;
     background: var(--azul);
     color: var(--branco);
-    padding: 13px 16px;
-    border-radius: 12px 0 12px 12px;
-    font-size: 13px;
+    padding: 14px 18px;
+    border-radius: 14px 0 14px 14px;
+    max-width: 85%;
+    font-size: 14px;
     line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 12px rgba(11, 31, 58, 0.10);
 }
 
 .assistant-content > .assistant-message {
