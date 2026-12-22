@@ -40,7 +40,7 @@ app.post("/api/assistente", async (req, res) => {
         });
 
         const resultado = await ai.models.generateContent({
-            model: "gemini-2.5-flash-lite",
+            model: "gemini-3.5-flash-lite",
             contents: mensagem.trim(),
             config: {
                 systemInstruction: `
