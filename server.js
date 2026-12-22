@@ -3,10 +3,12 @@ const express = require("express");
 const path = require("path");
 require("dotenv").config();
 
+const { GoogleGenAI } = require("@google/genai");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
@@ -17,56 +19,69 @@ app.post("/api/assistente", async (req, res) => {
     try {
         const { mensagem } = req.body;
 
-        if (!mensagem || typeof mensagem !== "string") {
+        if (!mensagem || typeof mensagem !== "string" || !mensagem.trim()) {
             return res.status(400).json({
-                resposta: "Envie uma mensagem válida."
+                resposta: "Digite uma mensagem para continuar."
             });
         }
 
-        const resposta = await fetch("http://127.0.0.1:11434/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                model: "llama3.2:3b",
-                stream: false,
-                messages: [
-                    {
-                        role: "system",
-                        content: `
-Você é o Assistente de Reparos da El Shadday Construções.
-Ajude com dúvidas sobre construção, reformas e materiais.
-Seja educado, claro e objetivo.
-Não invente preços, produtos ou informações técnicas.
-Não ensine procedimentos perigosos.
-Em situações elétricas, estruturais ou de risco,
-recomende um profissional qualificado.
-`
-                    },
-                    {
-                        role: "user",
-                        content: mensagem
-                    }
-                ]
-            })
-        });
-
-        if (!resposta.ok) {
-            throw new Error("Falha na comunicação com Ollama.");
+        if (mensagem.length > 4000) {
+            return res.status(400).json({
+                resposta: "Sua mensagem é muito longa. Tente resumir."
+            });
         }
 
-        const dados = await resposta.json();
+        if (!process.env.GEMINI_API_KEY) {
+            throw new Error("Chave Gemini não configurada.");
+        }
+
+        const ai = new GoogleGenAI({
+            apiKey: process.env.GEMINI_API_KEY
+        });
+
+        const resultado = await ai.models.generateContent({
+            model: "gemini-2.5-flash-lite",
+            contents: mensagem.trim(),
+            config: {
+                systemInstruction: `
+Você é o Assistente de Reparos da El Shadday Construções.
+
+Sua função é ajudar clientes com dúvidas sobre:
+- Construção e reformas.
+- Materiais de construção.
+- Pintura e acabamentos.
+- Elétrica e hidráulica, com orientações gerais.
+- Manutenção residencial.
+
+REGRAS:
+1. Seja educado, simpático, claro e objetivo.
+2. Responda sempre em português brasileiro.
+3. Explique de maneira simples.
+4. Não invente preços, produtos, estoques ou informações da loja.
+5. Não invente informações técnicas.
+6. Não ensine procedimentos perigosos.
+7. Em situações elétricas, estruturais ou de risco,
+recomende a contratação de um profissional qualificado.
+8. Não afirme que realizou compras ou consultas à loja.
+9. Mantenha o foco em construção, reformas e materiais.
+10. Apresente respostas organizadas e fáceis de entender.
+
+Você representa o Assistente de Reparos da El Shadday Construções.
+                `,
+                temperature: 0.7,
+                maxOutputTokens: 800
+            }
+        });
 
         res.json({
-            resposta: dados.message.content
+            resposta: resultado.text || "Não consegui gerar uma resposta. Tente novamente."
         });
 
     } catch (erro) {
         console.error("Erro no assistente:", erro);
 
         res.status(500).json({
-            resposta: "O assistente está disponível apenas no ambiente local de demonstração."
+            resposta: "Desculpe! Nosso Assistente de Reparos está temporariamente indisponível. Tente novamente em instantes."
         });
     }
 });
