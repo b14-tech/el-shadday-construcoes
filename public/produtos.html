@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Confira os produtos da El Shadday Construções.">
-    <title>Produtos | El Shadday Construções</title>
-
+    <title>TESTE NOVA VERSÃO | El Shadday</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -69,35 +68,18 @@
                     </div>
                 </div>
 
-                <div class="category-filters">
-                    <button class="filter-btn active" data-category="todos">
-                        Todos
-                    </button>
+                
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="todos">Todos</button>
+                <button class="filter-btn" data-category="banheiro">Banheiro</button>
+                <button class="filter-btn" data-category="cozinha">Cozinha</button>
+                <button class="filter-btn" data-category="iluminacao">Iluminação</button>
+                <button class="filter-btn" data-category="pintura">Pintura</button>
+                <button class="filter-btn" data-category="cimentos">Cimentos</button>
+                <button class="filter-btn" data-category="ferramentas">Ferramentas</button>
+                <button class="filter-btn" data-category="pisos">Pisos e Revestimentos</button>
+            </div>
 
-                    <button class="filter-btn" data-category="banheiro">
-                        <i class="fa-solid fa-bath"></i> Banheiro
-                    </button>
-
-                    <button class="filter-btn" data-category="cozinha">
-                        <i class="fa-solid fa-kitchen-set"></i> Cozinha
-                    </button>
-
-                    <button class="filter-btn" data-category="iluminacao">
-                        <i class="fa-solid fa-lightbulb"></i> Iluminação
-                    </button>
-
-                    <button class="filter-btn" data-category="pintura">
-                        <i class="fa-solid fa-paint-roller"></i> Pintura
-                    </button>
-
-                    <button class="filter-btn" data-category="eletrica">
-                        <i class="fa-solid fa-plug"></i> Elétrica
-                    </button>
-
-                    <button class="filter-btn" data-category="ferramentas">
-                        <i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas
-                    </button>
-                </div>
 
                 <div class="products-info">
                     <p id="productsCount">Carregando produtos...</p>
@@ -143,8 +125,9 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="/js/produtos.js"></script>
-
+<script src="/script.js"></script>
+<script>
+console.log(document.querySelectorAll(".filter-btn").length);
+</script>
 </body>
 </html>

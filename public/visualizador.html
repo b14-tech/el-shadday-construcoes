@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visualize pisos e revestimentos nos ambientes da El Shadday.">
+    <title>Visualizador de Ambientes | El Shadday</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <span>EL SHADDAY</span>
+                <small>CONSTRUÇÕES</small>
+            </a>
+
+            <nav class="navbar">
+                <a href="/">Início</a>
+                <a href="/produtos.html">Produtos</a>
+                <a href="/visualizador.html" class="active">Visualizador</a>
+                <a href="/pages/sobre.html">Sobre nós</a>
+            </nav>
+
+            <a href="/pages/carrinho.html" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog-hero">
+            <div class="container">
+                <span>EL SHADDAY CONSTRUÇÕES</span>
+                <h1>Visualizador de Ambientes</h1>
+                <p>Escolha um ambiente e descubra como diferentes pisos podem transformar o espaço.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="catalog-top">
+                    <div>
+                        <span class="catalog-label">SIMULE SEU AMBIENTE</span>
+                        <h2>Escolha um ambiente</h2>
+                    </div>
+                </div>
+
+                <div class="visualizador-ambientes">
+                    <button class="ambiente-btn active" data-ambiente="sala">
+                        <i class="fa-solid fa-couch"></i>
+                        Sala
+                    </button>
+
+                    <button class="ambiente-btn" data-ambiente="cozinha">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                        Cozinha
+                    </button>
+
+                    <button class="ambiente-btn" data-ambiente="banheiro">
+                        <i class="fa-solid fa-bath"></i>
+                        Banheiro
+                    </button>
+                </div>
+
+                <div class="visualizador-preview">
+                    <div class="visualizador-imagem">
+                        <div id="camadaPiso"></div>
+                        <img src="/img/sala-moveis.png" alt="Sala para simulação de pisos">
+                    </div>
+
+                    <p id="pisoSelecionado">Escolha um piso para visualizar.</p>
+                </div>
+
+                <div class="visualizador-produtos">
+                    <h2>Escolha seu piso</h2>
+                    <p>Selecione um revestimento para visualizar no ambiente.</p>
+
+                    <div class="visualizador-pisos" id="visualizadorPisos"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2>EL SHADDAY</h2>
+                <span>CONSTRUÇÕES</span>
+                <p>Tudo para construir seus sonhos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/visualizador.js"></script>
+
+</body>
+</html>
