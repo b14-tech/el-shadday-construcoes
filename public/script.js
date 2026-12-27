@@ -751,6 +751,7 @@ let carrinho = carregarCarrinho();
 // 6. EXIBIR PRODUTOS
 // ========================================
 
+
 function exibirProdutos(lista) {
     if (!productsGrid) return;
 
@@ -772,56 +773,67 @@ function exibirProdutos(lista) {
 
     lista.forEach(produto => {
         const card = document.createElement("article");
-
         card.className = "product-card";
 
-        
-card.innerHTML = `
-    <div class="product-image">
-        <a href="/produto.html?id=${produto.id}">
-            ${
-                produto.imagem
-                    ? `<img src="${produto.imagem}" alt="${produto.nome}">`
-                    : `<div class="product-placeholder">
-                            <i class="fa-solid ${produto.icone}"></i>
-                        </div>`
-            }
-        </a>
-    </div>
+        card.innerHTML = `
+            <div class="product-image">
+                <a href="/produto.html?id=${produto.id}">
+                    ${
+                        produto.imagem
+                            ? `<img src="${produto.imagem}" alt="${produto.nome}">`
+                            : `<div class="product-placeholder">
+                                <i class="fa-solid ${produto.icone}"></i>
+                               </div>`
+                    }
+                </a>
+            </div>
 
-    <div class="product-details">
-        <span class="product-category">
-            ${produto.categoria}
-        </span>
+            <div class="product-details">
 
-        <h3>
-        <a class="product-name-link"
-        href="/produto.html?id=${produto.id}">
-        ${produto.nome}
-    </a>
-</h3>
+                <span class="product-category">
+                    ${produto.categoria}
+                </span>
 
-        <p class="product-description">
-            ${produto.descricao}
-        </p>
+                <h3>
+                    <a class="product-name-link"
+                       href="/produto.html?id=${produto.id}">
+                        ${produto.nome}
+                    </a>
+                </h3>
 
-        <p class="product-price">
-            ${formatarPreco(produto.preco)}
-        </p>
+                <p class="product-description">
+                    ${produto.descricao}
+                </p>
 
-        <a class="product-details-link"
-            href="/produto.html?id=${produto.id}">
-            Ver detalhes
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
+                <div class="product-card-footer">
 
-        <button class="product-button" data-id="${produto.id}">
-            <i class="fa-solid fa-cart-plus"></i>
-            Adicionar ao carrinho
-        </button>
-    </div>
-`;
+                    <p class="product-price">
+                        ${formatarPreco(produto.preco)}
+                    </p>
 
+                    ${produto.categoria === "pisos" ? `
+                        <a class="btn-ambiente"
+                           href="/visualizador.html?piso=${produto.id}">
+                            <i class="fa-solid fa-cube"></i>
+                            Visualizar ambiente
+                        </a>
+                    ` : ""}
+
+                    <a class="product-details-link"
+                       href="/produto.html?id=${produto.id}">
+                        Ver detalhes
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <button class="product-button"
+                            data-id="${produto.id}">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Adicionar ao carrinho
+                    </button>
+
+                </div>
+            </div>
+        `;
 
         productsGrid.appendChild(card);
     });
@@ -830,6 +842,7 @@ card.innerHTML = `
         productsCount.textContent = `${lista.length} produtos`;
     }
 }
+
 
 // ========================================
 // 7. FILTRAR E PESQUISAR

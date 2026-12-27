@@ -1,4 +1,4 @@
-
+alert("ARQUIVO PRODUTO-DETALHES CARREGADO!");
 const productDetails = document.getElementById("productDetails");
 const relatedProducts = document.getElementById("relatedProducts");
 
@@ -6,7 +6,8 @@ const parametros = new URLSearchParams(window.location.search);
 const produtoId = Number(parametros.get("id"));
 
 const produtoAtual = produtos.find(item => item.id === produtoId);
-
+console.log("Produto atual:", produtoAtual);
+console.log("Categoria:", produtoAtual?.categoria);
 function mostrarDetalhes() {
     if (!produtoAtual) {
         productDetails.innerHTML = "<p>Produto não encontrado.</p>";
@@ -15,74 +16,84 @@ function mostrarDetalhes() {
 
     document.title = `${produtoAtual.nome} | El Shadday Construções`;
 
-    
-productDetails.innerHTML = `
-    <div class="product-detail">
-        <div class="product-detail-image">
-            ${
-                produtoAtual.imagem
-                    ? `<img src="/${produtoAtual.imagem}" alt="${produtoAtual.nome}">`
-                    : `<i class="fa-solid ${produtoAtual.icone}"></i>`
-            }
+    productDetails.innerHTML = `
+        <div class="product-detail">
+            <div class="product-detail-image">
+                ${
+                    produtoAtual.imagem
+                        ? `<img src="/${produtoAtual.imagem}" alt="${produtoAtual.nome}">`
+                        : `<i class="fa-solid ${produtoAtual.icone}"></i>`
+                }
+            </div>
+
+            <div class="product-detail-info">
+                <span class="product-category">
+                    ${produtoAtual.categoria}
+                </span>
+
+                <h1>${produtoAtual.nome}</h1>
+
+                <p>${produtoAtual.descricao}</p>
+
+                <h2>${formatarPreco(produtoAtual.preco)}</h2>
+
+                <button class="product-button" id="addDetailCart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Adicionar ao carrinho
+                </button>
+
+                ${
+                    produtoAtual.categoria === "pisos"
+                        ? `
+                            <a class="product-button" href="/visualizador.html?id=${produtoAtual.id}">
+                                <i class="fa-solid fa-couch"></i>
+                                Visualizar ambiente
+                            </a>
+                        `
+                        : ""
+                }
+            </div>
         </div>
 
-        <div class="product-detail-info">
-            <span class="product-category">
-                ${produtoAtual.categoria}
-            </span>
+        <section class="product-extra-info">
 
-            <h1>${produtoAtual.nome}</h1>
+            <div class="product-info-section">
+                <h2><i class="fa-solid fa-circle-info"></i> Sobre o produto</h2>
+                <p>${produtoAtual.sobre || produtoAtual.descricao}</p>
+            </div>
 
-            <p>${produtoAtual.descricao}</p>
+            <div class="product-info-section">
+                <h2><i class="fa-solid fa-star"></i> Principais benefícios</h2>
+                <ul>
+                    ${(produtoAtual.beneficios || [])
+                        .map(item => `<li>${item}</li>`)
+                        .join("")}
+                </ul>
+            </div>
 
-            <h2>${formatarPreco(produtoAtual.preco)}</h2>
+            <div class="product-info-section">
+                <h2><i class="fa-solid fa-house"></i> Indicação de uso</h2>
+                <p>${produtoAtual.indicacao || "Consulte as orientações do fabricante."}</p>
+            </div>
 
-            <button class="product-button" id="addDetailCart">
-                <i class="fa-solid fa-cart-plus"></i>
-                Adicionar ao carrinho
-            </button>
-        </div>
-    </div>
+            <div class="product-info-section">
+                <h2><i class="fa-solid fa-circle-exclamation"></i> Informações importantes</h2>
+                <p>${produtoAtual.informacoes || "Consulte as especificações do fabricante antes da utilização."}</p>
+            </div>
 
-    <section class="product-extra-info">
+        </section>
+    `;
 
-        <div class="product-info-section">
-            <h2><i class="fa-solid fa-circle-info"></i> Sobre o produto</h2>
-            <p>${produtoAtual.sobre || produtoAtual.descricao}</p>
-        </div>
+    const botaoCarrinho = document.getElementById("addDetailCart");
 
-        <div class="product-info-section">
-            <h2><i class="fa-solid fa-star"></i> Principais benefícios</h2>
-            <ul>
-                ${(produtoAtual.beneficios || [])
-                    .map(item => `<li>${item}</li>`)
-                    .join("")}
-            </ul>
-        </div>
-
-        <div class="product-info-section">
-            <h2><i class="fa-solid fa-house"></i> Indicação de uso</h2>
-            <p>${produtoAtual.indicacao || "Consulte as orientações do fabricante."}</p>
-        </div>
-
-        <div class="product-info-section">
-            <h2><i class="fa-solid fa-circle-exclamation"></i> Informações importantes</h2>
-            <p>${produtoAtual.informacoes || "Consulte as especificações do fabricante antes da utilização."}</p>
-        </div>
-
-    </section>
-`;
-
-    document.getElementById("addDetailCart").addEventListener("click", () => {
+    botaoCarrinho.addEventListener("click", () => {
         adicionarAoCarrinho(produtoAtual.id);
 
-        const botao = document.getElementById("addDetailCart");
-        botao.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado!';
+        botaoCarrinho.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado!';
     });
 
     mostrarRelacionados();
 }
-
 
 function mostrarRelacionados() {
     const relacionados = produtos
@@ -105,7 +116,7 @@ function mostrarRelacionados() {
                         ? `<img src="/${produto.imagem}" alt="${produto.nome}">`
                         : `<div class="product-placeholder">
                             <i class="fa-solid ${produto.icone}"></i>
-                            </div>`
+                        </div>`
                 }
             </div>
 
@@ -120,8 +131,7 @@ function mostrarRelacionados() {
                     ${formatarPreco(produto.preco)}
                 </p>
 
-                <a class="product-details-link"
-                    href="/produto.html?id=${produto.id}">
+                <a class="product-details-link" href="/produto.html?id=${produto.id}">
                     Ver produto
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -131,7 +141,6 @@ function mostrarRelacionados() {
         relatedProducts.appendChild(card);
     });
 }
-
 
 if (productDetails && relatedProducts) {
     mostrarDetalhes();

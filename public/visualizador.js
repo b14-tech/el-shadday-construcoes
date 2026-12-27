@@ -57,7 +57,9 @@ function aplicarTextura(caminho) {
 
 
 function selecionarPiso(id) {
-    const produto = produtosPisos.find(piso => piso.id === id);
+    const produto = produtosPisos.find(piso => piso.id === Number(id));
+
+    if (!produto) return;
 
     aplicarTextura(`/${produto.imagem}`);
 
@@ -66,3 +68,10 @@ function selecionarPiso(id) {
 
 
 mostrarPisos();
+
+const parametros = new URLSearchParams(window.location.search);
+const pisoEscolhido = Number(parametros.get("piso") || parametros.get("id"));
+
+if (pisoEscolhido) {
+    selecionarPiso(pisoEscolhido);
+}
