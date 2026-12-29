@@ -87,7 +87,6 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 
 
 
-## 📸 Prévia do projeto
 
 ## 📸 Prévia do projeto
 
@@ -120,4 +119,3 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 </p>
 
 ⭐ Desenvolvido como parte da minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas.
-
