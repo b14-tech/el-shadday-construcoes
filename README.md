@@ -85,25 +85,39 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 
 
 
-## 📸 Prévia do projeto
+
 
 ## 📸 Prévia do projeto
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem1.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem1.png)" width="100%" alt="Prévia 1"> \</p>
+## 📸 Prévia do projeto
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png)" width="100%" alt="Prévia 2"> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem1.png" width="100%" alt="Imagem 1">
+</p>
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem3.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem3.png)" width="100%" alt="Prévia 3"> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png" width="100%" alt="Imagem 2">
+</p>
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem4.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem4.png)" width="100%" alt="Prévia 4"> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem3.png" width="100%" alt="Imagem 3">
+</p>
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem5.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem5.png)" width="100%" alt="Prévia 5"> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem4.png" width="100%" alt="Imagem 4">
+</p>
 
-\<p align="center">   \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem6.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem6.png)" width="100%" alt="Prévia 6"> \</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem5.png" width="100%" alt="Imagem 5">
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem7.png](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem7.png)" width="100%" alt="Prévia 7">
-\</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem6.png" width="100%" alt="Imagem 6">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem7.png" width="100%" alt="Imagem 7">
+</p>
 
 ⭐ Desenvolvido como parte da minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas.
 
