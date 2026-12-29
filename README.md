@@ -85,18 +85,20 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 
 ## 📸 Prévia do projeto
 
-![Imagem 1](screenshots/imagem1.png)
+## 📸 Prévia do projeto
 
-![Imagem 2](screenshots/imagem2.png)
+![Imagem 1](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem1.png)
 
-![Imagem 3](screenshots/imagem3.png)
+![Imagem 2](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png)
 
-![Imagem 4](screenshots/imagem4.png)
+![Imagem 3](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem3.png)
 
-![Imagem 5](screenshots/imagem5.png)
+![Imagem 4](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem4.png)
 
-![Imagem 6](screenshots/imagem6.png)
+![Imagem 5](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem5.png)
 
-![Imagem 7](screenshots/imagem7.png)
+![Imagem 6](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem6.png)
+
+![Imagem 7](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem7.png)
 
 ⭐ Desenvolvido como parte da minha jornada de aprendizado em Análise e Desenvolvimento de Sistemas.
