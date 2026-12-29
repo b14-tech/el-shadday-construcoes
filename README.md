@@ -89,8 +89,7 @@ Projeto pessoal desenvolvido para fins educacionais e de portfólio.
 
 ![Imagem 1](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem1.png)
 
-![Imagem 2](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png)
-
+<img src="https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem2.png" width="100%" alt="Prévia do projeto El Shadday - Imagem 2">
 ![Imagem 3](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem3.png)
 
 ![Imagem 4](https://raw.githubusercontent.com/b14-tech/el-shadday-construcoes/main/screenshots/imagem4.png)
