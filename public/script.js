@@ -1295,8 +1295,8 @@ sellerButtons.forEach(button => {
         // Número de teste enquanto configuramos os contatos
         const telefones = {
             1: "5585989002304",
-            2: "",
-            3: ""
+            2: "5585989002304",
+            3: "5585989002304"
         };
 
         const telefone = telefones[vendedor];
