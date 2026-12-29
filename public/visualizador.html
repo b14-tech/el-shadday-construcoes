@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -47,6 +48,7 @@
 
         <section class="section">
             <div class="container">
+
                 <div class="catalog-top">
                     <div>
                         <span class="catalog-label">SIMULE SEU AMBIENTE</span>
@@ -55,17 +57,17 @@
                 </div>
 
                 <div class="visualizador-ambientes">
-                    <button class="ambiente-btn active" data-ambiente="sala">
+                    <button type="button" class="ambiente-btn active" data-ambiente="sala">
                         <i class="fa-solid fa-couch"></i>
                         Sala
                     </button>
 
-                    <button class="ambiente-btn" data-ambiente="cozinha">
+                    <button type="button" class="ambiente-btn" data-ambiente="cozinha">
                         <i class="fa-solid fa-kitchen-set"></i>
                         Cozinha
                     </button>
 
-                    <button class="ambiente-btn" data-ambiente="banheiro">
+                    <button type="button" class="ambiente-btn" data-ambiente="banheiro">
                         <i class="fa-solid fa-bath"></i>
                         Banheiro
                     </button>
@@ -74,10 +76,17 @@
                 <div class="visualizador-preview">
                     <div class="visualizador-imagem">
                         <div id="camadaPiso"></div>
-                        <img src="/img/sala-moveis.png" alt="Sala para simulação de pisos">
+
+                        <img
+                            id="imagemAmbiente"
+                            src="/img/sala-moveis.png"
+                            alt="Sala para simulação de pisos"
+                        >
                     </div>
 
-                    <p id="pisoSelecionado">Escolha um piso para visualizar.</p>
+                    <p id="pisoSelecionado">
+                        Escolha um piso para visualizar.
+                    </p>
                 </div>
 
                 <div class="visualizador-produtos">
@@ -86,6 +95,7 @@
 
                     <div class="visualizador-pisos" id="visualizadorPisos"></div>
                 </div>
+
             </div>
         </section>
     </main>
