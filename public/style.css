@@ -2668,3 +2668,22 @@ input {
         padding: 11px 5px;
     }
 }
+/* FUNDO BRANCO DOS CARDS */
+
+.product-card {
+    background: #FFFFFF;
+}
+
+.product-image,
+#relatedProducts .product-image {
+    background: #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+}
+
+.product-placeholder {
+    background: #FFFFFF;
+}
+
+#relatedProducts .product-card {
+    background: #FFFFFF;
+}
